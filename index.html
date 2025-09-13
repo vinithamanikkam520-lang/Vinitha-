@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Banking Portfolio</title>
+
+  <style>
+
+    * {
+
+      margin: 0;
+
+      padding: 0;
+
+      box-sizing: border-box;
+
+      font-family: Arial, sans-serif;
+
+    }
+
+    body {
+
+      background: #f5f6fa;
+
+      color: #2f3640;
+
+    }
+
+    header {
+
+      background: #273c75;
+
+      color: white;
+
+      padding: 1rem 2rem;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+    }
+
+    header h1 {
+
+      font-size: 1.5rem;
+
+    }
+
+    nav a {
+
+      color: white;
+
+      margin-left: 15px;
+
+      text-decoration: none;
+
+      font-weight: bold;
+
+    }
+
+    .container {
+
+      max-width: 1100px;
+
+      margin: 2rem auto;
+
+      padding: 0 1rem;
+
+    }
+
+    .card {
+
+      background: white;
+
+      border-radius: 10px;
+
+      padding: 1.5rem;
+
+      margin-bottom: 1.5rem;
+
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+
+    }
+
+    .balance {
+
+      font-size: 2rem;
+
+      font-weight: bold;
+
+      color: #44bd32;
+
+    }
+
+    ul {
+
+      list-style: none;
+
+      margin-top: 10px;
+
+    }
+
+    ul li {
+
+      padding: 8px 0;
+
+      border-bottom: 1px solid #eee;
+
+    }
+
+    button {
+
+      background: #273c75;
+
+      color: white;
+
+      padding: 8px 15px;
+
+      border: none;
+
+      border-radius: 5px;
+
+      cursor: pointer;
+
+      margin-top: 10px;
+
+    }
+
+    button:hover {
+
+      background: #40739e;
+
+    }
+
+    .dark {
+
+      background: #2f3640;
+
+      color: #f5f6fa;
+
+    }
+
+    .dark header {
+
+      background: #1e272e;
+
+    }
+
+    .dark .card {
+
+      background: #353b48;
+
+      color: #f5f6fa;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <header>
+
+    <h1>My Banking Portfolio</h1>
+
+    <nav>
+
+      <a href="#">Home</a>
+
+      <a href="#">Accounts</a>
+
+      <a href="#">Transactions</a>
+
+      <a href="#">Investments</a>
+
+    </nav>
+
+    <button onclick="toggleDarkMode()">🌙</button>
+
+  </header>
+
+  <div class="container">
+
+    <div class="card">
+
+      <h2>Account Balance</h2>
+
+      <p class="balance" id="balance">$5,000</p>
+
+      <button onclick="addFunds()">Deposit $500</button>
+
+    </div>
+
+    <div class="card">
+
+      <h2>Recent Transactions</h2>
+
+      <ul id="transactions">
+
+        <li>Amazon Purchase - $120</li>
+
+        <li>Salary Credit + $3000</li>
+
+        <li>Electricity Bill - $80</li>
+
+      </ul>
+
+      <button onclick="addTransaction()">Add Random Transaction</button>
+
+    </div>
+
+    <div class="card">
+
+      <h2>Credit Cards</h2>
+
+      <ul>
+
+        <li>Visa Platinum - **** 1234</li>
+
+        <li>MasterCard Gold - **** 5678</li>
+
+      </ul>
+
+    </div>
+
+    <div class="card">
+
+      <h2>Investments</h2>
+
+      <ul>
+
+        <li>Stocks: $12,000</li>
+
+        <li>Mutual Funds: $5,500</li>
+
+        <li>Crypto: $2,300</li>
+
+      </ul>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function toggleDarkMode() {
+
+      document.body.classList.toggle("dark");
+
+    }
+
+    function addFunds() {
+
+      let balanceElement = document.getElementById("balance");
+
+      let currentBalance = parseInt(balanceElement.innerText.replace(/\D/g, ""));
+
+      currentBalance += 500;
+
+      balanceElement.innerText = "$" + currentBalance.toLocaleString();
+
+    }
+
+    function addTransaction() {
+
+      let transactions = document.getElementById("transactions");
+
+      let newItem = document.createElement("li");
+
+      let random = Math.floor(Math.random() * 200);
+
+      newItem.textContent = "Random Expense - $" + random;
+
+      transactions.appendChild(newItem);
+
+    }
+
+  </script>
+
+</body>
+
+</html>
